@@ -20,7 +20,7 @@
   --primary-soft: #1f3250;
   --link: #7fb0ff;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 .hidden { display: none !important; }
 
@@ -84,7 +84,7 @@ body { background: var(--bg); color: var(--text); min-height: 100vh; display: fl
 
 /* Cards */
 .card-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.1rem; }
-.card { cursor: pointer; display: flex; flex-direction: column; }
+.card { cursor: pointer; display: flex; flex-direction: column; content-visibility: auto; contain-intrinsic-size: 160px 260px; }
 .thumb { position: relative; aspect-ratio: 1 / 1.05; background: var(--thumb); border-radius: .8rem;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   transition: transform .2s, box-shadow .2s; }
@@ -92,13 +92,16 @@ body { background: var(--bg); color: var(--text); min-height: 100vh; display: fl
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb .ph { font-size: 2.6rem; opacity: .55; }
 
-/* PDF cover canvas */
-.cover-canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Book cover images & fallback canvas */
+.cover-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .18s ease; }
+.cover-img.is-loading { opacity: 0; }
+.thumb.is-loading,
 .cover-canvas.cover-loading {
   background: linear-gradient(90deg, var(--thumb) 25%, var(--soft) 50%, var(--thumb) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }
+.cover-canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 .cover-canvas.cover-error { background: var(--thumb); }
 
@@ -152,8 +155,13 @@ a.btn-back { text-decoration: none; display: inline-block; }
 .summary-panel .no-summary { color: var(--muted); background: var(--soft); padding: .8rem; border-radius: .6rem; }
 @media (max-width: 1100px) { .summary-panel { display: none; } }
 @media (max-width: 800px) { .thumbs { display: none; } }
-.pdf-pages canvas { display: block; margin: 0 auto 1rem; max-width: none; height: auto; background: #fff url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="25" r="20" fill="none" stroke="%23ccc" stroke-width="4" stroke-dasharray="31.4 31.4"><animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s" repeatCount="indefinite"/></circle></svg>') center center no-repeat;
+.pdf-pages canvas { display: block; margin: 0 auto 1rem; max-width: none; height: auto; background: #fff;
   box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.pdf-pages canvas.pdf-page-pending {
+  background: linear-gradient(90deg, #f3f5f8 25%, #e9edf2 50%, #f3f5f8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
 .zoom { display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; }
 .zoom .btn-back { padding: .35rem .8rem; font-size: 1rem; line-height: 1; }
 .pdf-pages .pdf-msg { color: var(--muted); padding: 2rem; }
@@ -231,7 +239,7 @@ a.btn-back { text-decoration: none; display: inline-block; }
 .pdf-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:.8rem;font-weight:600}
 .pdf-nav .icon-btn{font-size:1.4rem;line-height:1}
 
-.group-section{grid-column:1 / -1;width:100%;margin-bottom:2rem}
+.group-section{grid-column:1 / -1;width:100%;margin-bottom:2rem;content-visibility:auto;contain-intrinsic-size:auto 300px}
 .group-title{font-size:1.05rem;font-weight:600;margin-bottom:.8rem;color:var(--text);border-bottom:1px solid var(--line);padding-bottom:.4rem}
 
 /* --- Game Container Styles --- */

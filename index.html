@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thư viện số – Tài liệu học tập</title>
   <meta name="description" content="Thư viện số tài liệu học tập miễn phí, tìm kiếm nhanh, xem PDF ngay trên trình duyệt." />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
-  <link rel="apple-touch-icon" href="assets/logo.jpg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" href="data/books.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/categories.json" as="fetch" crossorigin />
+  <link rel="icon" type="image/jpeg" href="assets/logo-sm.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo-sm.jpg" />
+  <link rel="stylesheet" href="style.css?v=20261213" />
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light');</script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-left" style="display: flex; align-items: center; gap: 0.75rem;">
       <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Mở menu">☰</button>
       <a class="brand" href="./">
-        <img src="assets/logo.jpg" alt="Logo" class="brand-img" />
+        <img src="assets/logo-sm.jpg" alt="Logo" class="brand-img" width="38" height="38" decoding="async" />
         <span>Thư viện số</span>
       </a>
     </div>
@@ -214,8 +219,6 @@
   </div>
   <div id="toast" class="toast hidden"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-  <script src="game.js?v=20261012b"></script>
-  <script src="app.js?v=20261012b"></script>
+  <script src="app.js?v=20261213" defer></script>
 </body>
 </html>
